@@ -1,0 +1,6 @@
+{
+  "question": "How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?",
+  "maxSubQuestions": 3,
+  "topK": 5,
+  "documentIds": ["doc-dd1d29aaf520", "doc-7fec677a02f4"]
+}

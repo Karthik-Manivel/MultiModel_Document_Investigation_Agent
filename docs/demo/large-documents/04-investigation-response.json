@@ -1,0 +1,258 @@
+{
+  "investigationId": "inv-bd3a5f79c55b",
+  "status": "COMPLETED",
+  "question": "Is the Northbridge zero-emission bus programme on track to finish within budget and on schedule, how reliable is the new battery-electric fleet, and what are the main remaining risks?",
+  "evidenceAssessment": "SUFFICIENT",
+  "durationMs": 7214,
+  "traceUrl": "/api/investigations/inv-bd3a5f79c55b/trace",
+  "report": {
+    "question": "Is the Northbridge zero-emission bus programme on track to finish within budget and on schedule, how reliable is the new battery-electric fleet, and what are the main remaining risks?",
+    "executiveSummary": "The Northbridge zero-emission bus programme's status is subject to conflicting assessments regarding its schedule and budget, while the battery-electric fleet demonstrates strong operational reliability that exceeds targets under internal metrics [E3][E4][E5]. Primary risks include grid energisation delays at Eastgate, battery degradation, software defects, electricity price volatility, and potential winter range limitations [E12].",
+    "investigationScope": "The investigation decomposed the question into 3 sub-question(s) and searched 2 document(s) (33 chunks) using local-bm25 retrieval; 12 evidence passage(s) from 2 document(s) were retrieved. This investigation evaluated the Northbridge zero-emission bus programme's budget, schedule adherence, fleet reliability and performance data, and remaining primary risks. It reviewed documentation from both the ZEBP Programme Office annual review and an independent assurance review by Harbourline Assurance Partners [E1][E2].",
+    "investigationQuestions": [
+      {
+        "subQuestionId": "SQ1",
+        "question": "Is the Northbridge zero-emission bus programme currently on schedule and within its allocated budget?",
+        "status": "CONFLICTING_EVIDENCE"
+      },
+      {
+        "subQuestionId": "SQ2",
+        "question": "What performance and reliability data are available for the new battery-electric bus fleet?",
+        "status": "CONFLICTING_EVIDENCE"
+      },
+      {
+        "subQuestionId": "SQ3",
+        "question": "What are the primary remaining risks and challenges facing the Northbridge zero-emission bus programme?",
+        "status": "ANSWERED"
+      }
+    ],
+    "keyFindings": [
+      {
+        "findingId": "F1",
+        "subQuestionId": "SQ2",
+        "statement": "The battery-electric fleet achieved an average availability of 91.3 percent from April to September 2025 using the Programme Office definition, which is above the 90 percent target.",
+        "type": "FACT",
+        "confidence": "HIGH",
+        "citations": [
+          "E5",
+          "E8"
+        ]
+      },
+      {
+        "findingId": "F2",
+        "subQuestionId": "SQ2",
+        "statement": "The mean distance between failures (MDBF) for the battery-electric fleet was 14,200 km, compared with 11,800 km for the replaced diesel buses.",
+        "type": "FACT",
+        "confidence": "HIGH",
+        "citations": [
+          "E5"
+        ]
+      },
+      {
+        "findingId": "F3",
+        "subQuestionId": "SQ2",
+        "statement": "The primary causes of failures in the fleet are door-controller faults (34 percent), heating, ventilation and air conditioning (21 percent), and charging communication errors (17 percent).",
+        "type": "FACT",
+        "confidence": "HIGH",
+        "citations": [
+          "E5"
+        ]
+      },
+      {
+        "findingId": "F4",
+        "subQuestionId": "SQ2",
+        "statement": "First-year battery capacity loss is reported at 3.1 percent, which is within the 4 percent per year warranty threshold, though data was only available for a sample of 20 buses from tranche T1.",
+        "type": "FACT",
+        "confidence": "HIGH",
+        "citations": [
+          "E10"
+        ]
+      },
+      {
+        "findingId": "F5",
+        "subQuestionId": "SQ2",
+        "statement": "Ridership on battery-electric routes grew by 4.2 percent year on year, and a June 2025 customer satisfaction survey found 86 percent passenger satisfaction on these routes.",
+        "type": "FACT",
+        "confidence": "HIGH",
+        "citations": [
+          "E11"
+        ]
+      },
+      {
+        "findingId": "F6",
+        "subQuestionId": "SQ3",
+        "statement": "The primary identified risks facing the programme include Eastgate grid energisation slippage, faster-than-warranted battery capacity degradation, a door-controller software defect delaying bus acceptance, electricity price volatility, and potential reductions in winter operating range.",
+        "type": "FACT",
+        "confidence": "HIGH",
+        "citations": [
+          "E12"
+        ]
+      }
+    ],
+    "detailedAnalysis": "Regarding schedule and budget (SQ1), conflicting evidence exists. The Programme Office assesses that the programme remains on track to complete within its approved 142.0 million USD budget and have all 150 buses in revenue service by December 2026 [E3]. Conversely, an independent assurance review forecasts a completion cost of 147.6 million USD (exceeding the budget by 5.6 million USD) and indicates that full revenue service for all 150 buses is unlikely before March 2027 due to utility energisation delays at Eastgate [E1][E4][E8]. As of 30 September 2025, 120 buses have been delivered and 112 are in revenue service, with 8 awaiting acceptance due to a door-controller software defect [E3]. Regarding fleet performance and reliability (SQ2), the Programme Office reports an average fleet availability of 91.3 percent from April to September 2025 using a definition that counts partial operational days, which surpasses the 90 percent target [E5]. However, the independent assurance review notes that using the Board-approved key performance indicator definition—which requires buses to operate their entire scheduled day—results in an average availability of 86.7 percent, falling below the target [E4][E6]. The battery-electric fleet achieved a mean distance between failures (MDBF) of 14,200 km compared to 11,800 km for replaced diesel buses [E5]. Primary failure causes include door-controller faults (34 percent), heating, ventilation and air conditioning issues (21 percent), and charging communication errors (17 percent) [E5]. First-year battery capacity loss is reported at 3.1 percent (within the 4 percent warranty threshold), though independent reviewers noted this is based on a limited sample of 20 buses from tranche T1 [E4][E10]. Additionally, battery-electric route ridership grew by 4.2 percent year on year, with 86 percent passenger satisfaction recorded in June 2025 [E11]. Concerning remaining risks (SQ3), the programme faces several challenges including Eastgate grid energisation slippage, faster-than-warranted battery capacity degradation, a door-controller software defect delaying bus acceptance, electricity price volatility, and potential reductions in winter operating range [E12].",
+    "conflicts": [
+      {
+        "conflictId": "C1",
+        "subQuestionId": "SQ1",
+        "description": "Whether the programme is on schedule and within its approved budget.",
+        "sideA": {
+          "statement": "The Programme Office assesses the programme remains on track to complete within the approved budget of 142.0 million USD and have all 150 buses in revenue service by December 2026.",
+          "evidenceIds": [
+            "E3"
+          ]
+        },
+        "sideB": {
+          "statement": "The independent assurance review forecasts a completion cost of 147.6 million USD (5.6 million USD over budget) and states that all 150 buses are unlikely to be in revenue service before March 2027.",
+          "evidenceIds": [
+            "E1",
+            "E4",
+            "E8"
+          ]
+        },
+        "uncertaintyNote": "The Programme Office review and the Independent Assurance Review reach contradictory conclusions regarding final costs and schedule completion dates."
+      },
+      {
+        "conflictId": "C2",
+        "subQuestionId": "SQ2",
+        "description": "What the true fleet availability percentage is for April to September 2025.",
+        "sideA": {
+          "statement": "Average fleet availability was 91.3 percent using the Programme Office definition which counts partial operational days.",
+          "evidenceIds": [
+            "E5",
+            "E8"
+          ]
+        },
+        "sideB": {
+          "statement": "Average fleet availability was 86.7 percent using the Board-approved KPI definition which requires a bus to operate its entire scheduled service day.",
+          "evidenceIds": [
+            "E4",
+            "E6"
+          ]
+        },
+        "uncertaintyNote": "The discrepancy stems from whether partial-day availability is included or excluded in the calculation."
+      }
+    ],
+    "evidenceGaps": [],
+    "conclusion": "The investigation concludes that while the battery-electric fleet demonstrates strong reliability metrics and positive passenger satisfaction, significant discrepancies remain between internal and independent assessments of the programme's budget and schedule [E3][E4][E5][E11]. Remaining uncertainties include whether final completion costs will exceed the approved budget by 5.6 million USD and whether full fleet rollout will meet the December 2026 baseline or slip to March 2027 [E3][E4][E8].",
+    "evidenceAssessment": "SUFFICIENT",
+    "sources": [
+      {
+        "evidenceId": "E1",
+        "documentId": "doc-7fec677a02f4",
+        "documentName": "zebp-independent-assurance-review.docx",
+        "pageNumber": null,
+        "pageLabel": "Page unavailable",
+        "chunkId": "doc-7fec677a02f4-c0001",
+        "passage": "FICTIONAL DOCUMENT - created for the DocuMind demonstration. All organisations, people, places and figures are invented.\n\nNorthbridge Regional Transit Authority\n\nZero-Emission Bus Programme - Independent Assurance Review (Gate 3)\n\nItem Detail\n\nPrepared by Harbourline Assurance Partners\n\nCommissioned by NRTA Audit and Risk Committee\n\nReview lead Dr. Samuel Okafor\n\nFieldwork 20 October 2025 to 7 November 2025\n\nDate of report 20 November 2025\n\nClassification Board confidential\n\n1. Purpose and scope\n\nThe Audit and Risk Committee commissioned this independent assurance review at Gate 3 of the Zero-Emission Bus Programme (ZEBP). The review gives the Committee an independent view of the programme's cost forecast, schedule, reliability reporting and principal risks.",
+        "relevanceScore": 0.4636,
+        "verified": true
+      },
+      {
+        "evidenceId": "E2",
+        "documentId": "doc-dd1d29aaf520",
+        "documentName": "zebp-annual-programme-review-fy2025.pdf",
+        "pageNumber": 1,
+        "pageLabel": "Page 1",
+        "chunkId": "doc-dd1d29aaf520-c0001",
+        "passage": "FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 1\n\nFICTIONAL DOCUMENT - created for the DocuMind demonstration. All organisations, people, places and\nfigures are invented.\n\nNorthbridge Regional Transit Authority\n\nZero-Emission Bus Programme - Annual Programme Review FY2025\n\nItem Detail\n\nPrepared by ZEBP Programme Office\n\nProgramme Director Elena Marsh\n\nReporting period 1 October 2024 to 30 September 2025\n\nDate of issue 14 October 2025\n\nVersion 1.0 (Final)\n\nApprover NRTA Capital Programmes Board\n\nDistribution Board members, Finance Committee, Audit and Risk Committee, National\nClean Transport Fund liaison\n\nThis review reports progress, cost, schedule, fleet performance, emissions and risks for the Zero-Emission\nBus Programme (ZEBP). Figures are taken from the fleet management system and the finance ledger as\nat 30 September 2025 unless stated otherwise.",
+        "relevanceScore": 0.4636,
+        "verified": true
+      },
+      {
+        "evidenceId": "E3",
+        "documentId": "doc-dd1d29aaf520",
+        "documentName": "zebp-annual-programme-review-fy2025.pdf",
+        "pageNumber": 2,
+        "pageLabel": "Page 2",
+        "chunkId": "doc-dd1d29aaf520-c0002",
+        "passage": "FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 2\n\n1. Executive summary\nThe Zero-Emission Bus Programme replaces the Authority's 150 diesel buses with battery-electric buses\nand builds the depot charging infrastructure needed to operate them. This review covers the programme's\nsecond year and the first year in which battery-electric buses entered passenger service.\n\nOverall status: AMBER-GREEN. The Programme Office assesses that the programme remains on track to\ncomplete within its approved budget of 142.0 million USD and to have the full battery-electric fleet of 150\nbuses in revenue service by December 2026.\n\nKey points\n- 120 of 150 battery-electric buses had been delivered by 30 September 2025, and 112 were in revenue\nservice. Eight buses from tranche T4 are awaiting acceptance because of a door-controller software\ndefect.",
+        "relevanceScore": 0.3732,
+        "verified": true
+      },
+      {
+        "evidenceId": "E4",
+        "documentId": "doc-7fec677a02f4",
+        "documentName": "zebp-independent-assurance-review.docx",
+        "pageNumber": null,
+        "pageLabel": "Page unavailable",
+        "chunkId": "doc-7fec677a02f4-c0004",
+        "passage": "Cost: the forecast at completion is understated. We estimate 147.6 million USD, which is 5.6 million USD (3.9 percent) above the approved budget.\n\nSchedule: the utility now expects to energise Eastgate in September 2026. All 150 buses are unlikely to be in revenue service before March 2027.\n\nReliability: using the Board-approved definition, average availability for April to September 2025 was 86.7 percent, below the 90 percent target.\n\nBattery health and emissions: the evidence is too limited to support the programme's conclusions.\n\n3. Fleet delivery\n\nWe confirmed from supplier delivery notes and the fleet management system that 120 buses had been delivered and 112 were in revenue service at 30 September 2025. This is consistent with the Annual Programme Review.",
+        "relevanceScore": 0.2766,
+        "verified": true
+      },
+      {
+        "evidenceId": "E5",
+        "documentId": "doc-dd1d29aaf520",
+        "documentName": "zebp-annual-programme-review-fy2025.pdf",
+        "pageNumber": 7,
+        "pageLabel": "Page 7",
+        "chunkId": "doc-dd1d29aaf520-c0012",
+        "passage": "FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 7\n\n6. Fleet reliability and availability\nFleet availability in this review is the share of scheduled bus-hours for which a battery-electric bus was\navailable to operate. Buses that were available for part of a scheduled day are counted for the hours in\nwhich they were available.\n\nMonth\n(2025)\n\nApril May June July August September Average\n\nAvailability\n(percent)\n\n89.8 90.6 91.9 92.4 91.7 91.4 91.3\n\nAverage availability for April to September 2025 was 91.3 percent, above the 90 percent target. Mean\ndistance between failures (MDBF) for the battery-electric fleet was 14,200 km, compared with 11,800 km\nfor the diesel buses they replace.\n\nCauses of failures\n\nCause Share of failures\n\nDoor-controller faults 34 percent\n\nHeating, ventilation and air conditioning 21 percent\n\nCharging communication errors 17 percent\n\nOther 28 percent",
+        "relevanceScore": 0.5509,
+        "verified": true
+      },
+      {
+        "evidenceId": "E6",
+        "documentId": "doc-7fec677a02f4",
+        "documentName": "zebp-independent-assurance-review.docx",
+        "pageNumber": null,
+        "pageLabel": "Page unavailable",
+        "chunkId": "doc-7fec677a02f4-c0009",
+        "passage": "of 91.3 percent for April to September 2025. That figure counts a bus as available for the hours it could operate, including partial days.\n\nThe Authority's operating contract and the Board-approved key performance indicator definition (decision CPB-2023-17, annex 2) count a bus as available only if it could operate its entire scheduled service day. Using the Board-approved definition and the same fleet data, we calculated average availability of 86.7 percent for April to September 2025, which is below the 90 percent target.\n\nMonth (2025) April May June July August September Average\n\nProgramme definition (percent) 89.8 90.6 91.9 92.4 91.7 91.4 91.3\n\nBoard-approved definition (percent) 85.1 86.0 87.2 87.9 87.0 87.0 86.7\n\nThe difference arises mainly from door-controller and charging communication faults that take a bus out of service for part of a day.\n\n7. Battery health",
+        "relevanceScore": 0.5272,
+        "verified": true
+      },
+      {
+        "evidenceId": "E8",
+        "documentId": "doc-7fec677a02f4",
+        "documentName": "zebp-independent-assurance-review.docx",
+        "pageNumber": null,
+        "pageLabel": "Page unavailable",
+        "chunkId": "doc-7fec677a02f4-c0008",
+        "passage": "Power Networks stated that the Eastgate substation transformer will be delivered in July 2026 and that energisation is expected in September 2026.\n\nUntil Eastgate is energised, Riverside and the mobile chargers can support at most 126 buses. Allowing for commissioning and acceptance of the remaining buses after energisation, we assess that all 150 buses are unlikely to be in revenue service before March 2027, three months later than the December 2026 baseline. This leaves almost no margin before the grant deadline of 31 March 2027.\n\n6. Reliability reporting\n\nThe Annual Programme Review reports average fleet availability of 91.3 percent for April to September 2025. That figure counts a bus as available for the hours it could operate, including partial days.",
+        "relevanceScore": 0.4134,
+        "verified": true
+      },
+      {
+        "evidenceId": "E10",
+        "documentId": "doc-7fec677a02f4",
+        "documentName": "zebp-independent-assurance-review.docx",
+        "pageNumber": null,
+        "pageLabel": "Page unavailable",
+        "chunkId": "doc-7fec677a02f4-c0010",
+        "passage": "difference arises mainly from door-controller and charging communication faults that take a bus out of service for part of a day.\n\n7. Battery health\n\nThe programme reports a first-year battery capacity loss of 3.1 percent, against a warranty threshold of 4 percent per year. This figure is based on battery management system data from 20 buses in tranche T1. We could not obtain capacity data for the other 100 delivered buses because the supplier's telematics export had not been configured for them.\n\nA sample of 20 buses over one year is too small and too short to conclude whether degradation will stay within the warranty threshold over the eight-year warranty period.\n\n8. Emissions",
+        "relevanceScore": 0.2673,
+        "verified": true
+      },
+      {
+        "evidenceId": "E11",
+        "documentId": "doc-dd1d29aaf520",
+        "documentName": "zebp-annual-programme-review-fy2025.pdf",
+        "pageNumber": 9,
+        "pageLabel": "Page 9",
+        "chunkId": "doc-dd1d29aaf520-c0014",
+        "passage": "FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 9\n\n8. Ridership and customer experience\nRidership on routes served by battery-electric buses grew by 4.2 percent year on year, compared with 1.9\npercent across the whole network.\n\nA customer satisfaction survey in June 2025 (2,140 respondents) found that 86 percent of passengers on\nbattery-electric routes were satisfied with their journey, compared with 78 percent on diesel routes. The\nmost common positive comments concerned the quieter ride and smoother acceleration. The most\ncommon complaint was that on-board USB chargers were often out of order.\n\nAll new buses have two wheelchair spaces and audio-visual next-stop announcements.",
+        "relevanceScore": 0.2827,
+        "verified": true
+      },
+      {
+        "evidenceId": "E12",
+        "documentId": "doc-dd1d29aaf520",
+        "documentName": "zebp-annual-programme-review-fy2025.pdf",
+        "pageNumber": 11,
+        "pageLabel": "Page 11",
+        "chunkId": "doc-dd1d29aaf520-c0016",
+        "passage": "FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 11\n\n10. Risks and issues\nID Risk Rating Mitigation Owner\n\nR1 Eastgate grid energisation slips\nbeyond Q2 2026, delaying full-fleet\noperation\n\nHigh Weekly meetings with the utility;\nextend the mobile charger lease\nif needed\n\nInfrastructure\nLead\n\nR2 Battery capacity degrades faster\nthan warranted. Observed loss in\nyear one is 3.1 percent; the\nwarranty threshold is 4 percent per\nyear\n\nMediu\nm\n\nMonthly battery health reports;\nwarranty claim process\n\nFleet Engineering\nManager\n\nR3 Door-controller software defect\ndelays acceptance of the remaining\nbuses\n\nMediu\nm\n\nSupplier fix version 2.4 due 30\nNovember 2025\n\nFleet Engineering\nManager\n\nR4 Electricity price volatility increases\noperating costs\n\nMediu\nm\n\nFixed-price electricity supply\ncontract to March 2027\n\nFinance Director\n\nR5 Winter range with electric heating is\nlower than modelled\n\nLow Winter trial planned for January\nand February 2026\n\nOperations\nDirector",
+        "relevanceScore": 0.2874,
+        "verified": true
+      }
+    ],
+    "limitations": [
+      "Evidence retrieval is keyword-based (BM25); passages that use different wording from the question may not have been retrieved.",
+      "Page numbers are unavailable for some sources (for example DOCX or TXT files); those citations are marked 'Page unavailable'.",
+      "Conflicting statements are reported as found in the documents and were not resolved.",
+      "Findings and narrative were produced by an LLM from the retrieved passages and validated against evidence IDs; review the cited passages before relying on them for critical decisions."
+    ],
+    "markdown": "# Investigation Report\n\n**Question:** Is the Northbridge zero-emission bus programme on track to finish within budget and on schedule, how reliable is the new battery-electric fleet, and what are the main remaining risks?  \n**Evidence assessment:** SUFFICIENT\n\n## 1. Executive Summary\n\nThe Northbridge zero-emission bus programme's status is subject to conflicting assessments regarding its schedule and budget, while the battery-electric fleet demonstrates strong operational reliability that exceeds targets under internal metrics [E3][E4][E5]. Primary risks include grid energisation delays at Eastgate, battery degradation, software defects, electricity price volatility, and potential winter range limitations [E12].\n\n## 2. Investigation Scope\n\nThe investigation decomposed the question into 3 sub-question(s) and searched 2 document(s) (33 chunks) using local-bm25 retrieval; 12 evidence passage(s) from 2 document(s) were retrieved. This investigation evaluated the Northbridge zero-emission bus programme's budget, schedule adherence, fleet reliability and performance data, and remaining primary risks. It reviewed documentation from both the ZEBP Programme Office annual review and an independent assurance review by Harbourline Assurance Partners [E1][E2].\n\n## 3. Investigation Questions\n\n| ID | Sub-question | Status |\n|----|--------------|--------|\n| SQ1 | Is the Northbridge zero-emission bus programme currently on schedule and within its allocated budget? | CONFLICTING_EVIDENCE |\n| SQ2 | What performance and reliability data are available for the new battery-electric bus fleet? | CONFLICTING_EVIDENCE |\n| SQ3 | What are the primary remaining risks and challenges facing the Northbridge zero-emission bus programme? | ANSWERED |\n\n## 4. Key Findings\n\n- **F1** (SQ2, FACT, HIGH confidence) The battery-electric fleet achieved an average availability of 91.3 percent from April to September 2025 using the Programme Office definition, which is above the 90 percent target. [E5][E8]\n- **F2** (SQ2, FACT, HIGH confidence) The mean distance between failures (MDBF) for the battery-electric fleet was 14,200 km, compared with 11,800 km for the replaced diesel buses. [E5]\n- **F3** (SQ2, FACT, HIGH confidence) The primary causes of failures in the fleet are door-controller faults (34 percent), heating, ventilation and air conditioning (21 percent), and charging communication errors (17 percent). [E5]\n- **F4** (SQ2, FACT, HIGH confidence) First-year battery capacity loss is reported at 3.1 percent, which is within the 4 percent per year warranty threshold, though data was only available for a sample of 20 buses from tranche T1. [E10]\n- **F5** (SQ2, FACT, HIGH confidence) Ridership on battery-electric routes grew by 4.2 percent year on year, and a June 2025 customer satisfaction survey found 86 percent passenger satisfaction on these routes. [E11]\n- **F6** (SQ3, FACT, HIGH confidence) The primary identified risks facing the programme include Eastgate grid energisation slippage, faster-than-warranted battery capacity degradation, a door-controller software defect delaying bus acceptance, electricity price volatility, and potential reductions in winter operating range. [E12]\n\n## 5. Detailed Analysis\n\nRegarding schedule and budget (SQ1), conflicting evidence exists. The Programme Office assesses that the programme remains on track to complete within its approved 142.0 million USD budget and have all 150 buses in revenue service by December 2026 [E3]. Conversely, an independent assurance review forecasts a completion cost of 147.6 million USD (exceeding the budget by 5.6 million USD) and indicates that full revenue service for all 150 buses is unlikely before March 2027 due to utility energisation delays at Eastgate [E1][E4][E8]. As of 30 September 2025, 120 buses have been delivered and 112 are in revenue service, with 8 awaiting acceptance due to a door-controller software defect [E3]. Regarding fleet performance and reliability (SQ2), the Programme Office reports an average fleet availability of 91.3 percent from April to September 2025 using a definition that counts partial operational days, which surpasses the 90 percent target [E5]. However, the independent assurance review notes that using the Board-approved key performance indicator definition—which requires buses to operate their entire scheduled day—results in an average availability of 86.7 percent, falling below the target [E4][E6]. The battery-electric fleet achieved a mean distance between failures (MDBF) of 14,200 km compared to 11,800 km for replaced diesel buses [E5]. Primary failure causes include door-controller faults (34 percent), heating, ventilation and air conditioning issues (21 percent), and charging communication errors (17 percent) [E5]. First-year battery capacity loss is reported at 3.1 percent (within the 4 percent warranty threshold), though independent reviewers noted this is based on a limited sample of 20 buses from tranche T1 [E4][E10]. Additionally, battery-electric route ridership grew by 4.2 percent year on year, with 86 percent passenger satisfaction recorded in June 2025 [E11]. Concerning remaining risks (SQ3), the programme faces several challenges including Eastgate grid energisation slippage, faster-than-warranted battery capacity degradation, a door-controller software defect delaying bus acceptance, electricity price volatility, and potential reductions in winter operating range [E12].\n\n## 6. Conflicting Evidence\n\n### C1 (SQ1): Whether the programme is on schedule and within its approved budget.\n\n- **Side A:** The Programme Office assesses the programme remains on track to complete within the approved budget of 142.0 million USD and have all 150 buses in revenue service by December 2026. [E3]\n- **Side B:** The independent assurance review forecasts a completion cost of 147.6 million USD (5.6 million USD over budget) and states that all 150 buses are unlikely to be in revenue service before March 2027. [E1][E4][E8]\n- **Uncertainty:** The Programme Office review and the Independent Assurance Review reach contradictory conclusions regarding final costs and schedule completion dates.\n\n### C2 (SQ2): What the true fleet availability percentage is for April to September 2025.\n\n- **Side A:** Average fleet availability was 91.3 percent using the Programme Office definition which counts partial operational days. [E5][E8]\n- **Side B:** Average fleet availability was 86.7 percent using the Board-approved KPI definition which requires a bus to operate its entire scheduled service day. [E4][E6]\n- **Uncertainty:** The discrepancy stems from whether partial-day availability is included or excluded in the calculation.\n\n## 7. Evidence Gaps\n\nNo evidence gaps were identified.\n\n## 8. Conclusion\n\nThe investigation concludes that while the battery-electric fleet demonstrates strong reliability metrics and positive passenger satisfaction, significant discrepancies remain between internal and independent assessments of the programme's budget and schedule [E3][E4][E5][E11]. Remaining uncertainties include whether final completion costs will exceed the approved budget by 5.6 million USD and whether full fleet rollout will meet the December 2026 baseline or slip to March 2027 [E3][E4][E8].\n\n**Limitations**\n\n- Evidence retrieval is keyword-based (BM25); passages that use different wording from the question may not have been retrieved.\n- Page numbers are unavailable for some sources (for example DOCX or TXT files); those citations are marked 'Page unavailable'.\n- Conflicting statements are reported as found in the documents and were not resolved.\n- Findings and narrative were produced by an LLM from the retrieved passages and validated against evidence IDs; review the cited passages before relying on them for critical decisions.\n\n## 9. Sources and Citations\n\n- **[E1]** zebp-independent-assurance-review.docx - Page unavailable (document `doc-7fec677a02f4`, chunk `doc-7fec677a02f4-c0001`, relevance 0.4636)\n  > FICTIONAL DOCUMENT - created for the DocuMind demonstration. All organisations, people, places and figures are invented. Northbridge Regional Transit Authority Zero-Emission Bus Programme - Independent Assurance Review (Gate 3) Item Detail Prepared by Harbourline Assurance Partners Commissioned by NRTA Audit and Risk Committee Review lead Dr. Samuel Okafor Fieldwork 20 October 2025 to 7 Novembe...\n- **[E2]** zebp-annual-programme-review-fy2025.pdf - Page 1 (document `doc-dd1d29aaf520`, chunk `doc-dd1d29aaf520-c0001`, relevance 0.4636)\n  > FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 1 FICTIONAL DOCUMENT - created for the DocuMind demonstration. All organisations, people, places and figures are invented. Northbridge Regional Transit Authority Zero-Emission Bus Programme - Annual Programme Review FY2025 Item Detail Prepared by ZEBP Programme Office Programme Director Elena Marsh Reporting period 1 October 2024 to 30 September 2...\n- **[E3]** zebp-annual-programme-review-fy2025.pdf - Page 2 (document `doc-dd1d29aaf520`, chunk `doc-dd1d29aaf520-c0002`, relevance 0.3732)\n  > FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 2 1. Executive summary The Zero-Emission Bus Programme replaces the Authority's 150 diesel buses with battery-electric buses and builds the depot charging infrastructure needed to operate them. This review covers the programme's second year and the first year in which battery-electric buses entered passenger service. Overall status: AMBER-GREEN. T...\n- **[E4]** zebp-independent-assurance-review.docx - Page unavailable (document `doc-7fec677a02f4`, chunk `doc-7fec677a02f4-c0004`, relevance 0.2766)\n  > Cost: the forecast at completion is understated. We estimate 147.6 million USD, which is 5.6 million USD (3.9 percent) above the approved budget. Schedule: the utility now expects to energise Eastgate in September 2026. All 150 buses are unlikely to be in revenue service before March 2027. Reliability: using the Board-approved definition, average availability for April to September 2025 was 86....\n- **[E5]** zebp-annual-programme-review-fy2025.pdf - Page 7 (document `doc-dd1d29aaf520`, chunk `doc-dd1d29aaf520-c0012`, relevance 0.5509)\n  > FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 7 6. Fleet reliability and availability Fleet availability in this review is the share of scheduled bus-hours for which a battery-electric bus was available to operate. Buses that were available for part of a scheduled day are counted for the hours in which they were available. Month (2025) April May June July August September Average Availability...\n- **[E6]** zebp-independent-assurance-review.docx - Page unavailable (document `doc-7fec677a02f4`, chunk `doc-7fec677a02f4-c0009`, relevance 0.5272)\n  > of 91.3 percent for April to September 2025. That figure counts a bus as available for the hours it could operate, including partial days. The Authority's operating contract and the Board-approved key performance indicator definition (decision CPB-2023-17, annex 2) count a bus as available only if it could operate its entire scheduled service day. Using the Board-approved definition and the sam...\n- **[E8]** zebp-independent-assurance-review.docx - Page unavailable (document `doc-7fec677a02f4`, chunk `doc-7fec677a02f4-c0008`, relevance 0.4134)\n  > Power Networks stated that the Eastgate substation transformer will be delivered in July 2026 and that energisation is expected in September 2026. Until Eastgate is energised, Riverside and the mobile chargers can support at most 126 buses. Allowing for commissioning and acceptance of the remaining buses after energisation, we assess that all 150 buses are unlikely to be in revenue service befo...\n- **[E10]** zebp-independent-assurance-review.docx - Page unavailable (document `doc-7fec677a02f4`, chunk `doc-7fec677a02f4-c0010`, relevance 0.2673)\n  > difference arises mainly from door-controller and charging communication faults that take a bus out of service for part of a day. 7. Battery health The programme reports a first-year battery capacity loss of 3.1 percent, against a warranty threshold of 4 percent per year. This figure is based on battery management system data from 20 buses in tranche T1. We could not obtain capacity data for th...\n- **[E11]** zebp-annual-programme-review-fy2025.pdf - Page 9 (document `doc-dd1d29aaf520`, chunk `doc-dd1d29aaf520-c0014`, relevance 0.2827)\n  > FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 9 8. Ridership and customer experience Ridership on routes served by battery-electric buses grew by 4.2 percent year on year, compared with 1.9 percent across the whole network. A customer satisfaction survey in June 2025 (2,140 respondents) found that 86 percent of passengers on battery-electric routes were satisfied with their journey, compared...\n- **[E12]** zebp-annual-programme-review-fy2025.pdf - Page 11 (document `doc-dd1d29aaf520`, chunk `doc-dd1d29aaf520-c0016`, relevance 0.2874)\n  > FICTIONAL - NRTA ZEBP Annual Review FY2025 Page 11 10. Risks and issues ID Risk Rating Mitigation Owner R1 Eastgate grid energisation slips beyond Q2 2026, delaying full-fleet operation High Weekly meetings with the utility; extend the mobile charger lease if needed Infrastructure Lead R2 Battery capacity degrades faster than warranted. Observed loss in year one is 3.1 percent; the warranty thr...\n"
+  }
+}

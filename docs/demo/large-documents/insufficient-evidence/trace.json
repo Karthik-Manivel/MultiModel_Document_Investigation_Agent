@@ -1,0 +1,129 @@
+{
+    "investigationId": "inv-c9ce03900782",
+    "correlationId": "demo-large-insufficient",
+    "status": "COMPLETED",
+    "startedAt": "2026-12-19T15:10:16.321835Z",
+    "completedAt": "2026-12-19T15:10:18.661723Z",
+    "totalDurationMs": 2339,
+    "failure": null,
+    "agents": [
+        {
+            "agent": "INVESTIGATION_PLANNER",
+            "agentName": "Investigation Planner",
+            "status": "SUCCESS",
+            "startedAt": "2026-12-19T15:10:16.322033Z",
+            "endedAt": "2026-12-19T15:10:17.400143Z",
+            "durationMs": 1077,
+            "inputSummary": "question=\"How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?\", maxSubQuestions=3",
+            "outputSummary": "2 sub-questions: SQ1 How many hydrogen fuel-cell buses is Northbridge purchasing or ordering? | SQ2 What is the agreed price per kilogram in the hydrogen supply contract?",
+            "attempts": 1,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": {
+                "promptTokens": 356,
+                "completionTokens": 293,
+                "totalTokens": 649
+            },
+            "warnings": []
+        },
+        {
+            "agent": "EVIDENCE_RESEARCHER",
+            "agentName": "Evidence Researcher",
+            "status": "SUCCESS",
+            "startedAt": "2026-12-19T15:10:17.400165Z",
+            "endedAt": "2026-12-19T15:10:17.402885Z",
+            "durationMs": 2,
+            "inputSummary": "2 sub-questions, topK=5, documents=[doc-dd1d29aaf520, doc-7fec677a02f4]",
+            "outputSummary": "3 evidence items from 2 documents (33 chunks searched); 1 of 2 sub-questions have evidence",
+            "attempts": 1,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": null,
+            "warnings": [
+                "No evidence found for SQ1: How many hydrogen fuel-cell buses is Northbridge purchasing or ordering?"
+            ]
+        },
+        {
+            "agent": "EVIDENCE_ANALYST",
+            "agentName": "Evidence Analyst",
+            "status": "SUCCESS",
+            "startedAt": "2026-12-19T15:10:17.402952Z",
+            "endedAt": "2026-12-19T15:10:18.659981Z",
+            "durationMs": 1256,
+            "inputSummary": "2 sub-questions, 3 evidence items",
+            "outputSummary": "INSUFFICIENT: 0 findings, 0 conflicts, 2 gaps, 2 unanswered",
+            "attempts": 1,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": {
+                "promptTokens": 1613,
+                "completionTokens": 253,
+                "totalTokens": 1866
+            },
+            "warnings": []
+        },
+        {
+            "agent": "REPORT_GENERATOR",
+            "agentName": "Report Generator",
+            "status": "SUCCESS",
+            "startedAt": "2026-12-19T15:10:18.660026Z",
+            "endedAt": "2026-12-19T15:10:18.661703Z",
+            "durationMs": 1,
+            "inputSummary": "INSUFFICIENT analysis: 0 findings, 0 conflicts, 2 gaps, 3 evidence items",
+            "outputSummary": "INSUFFICIENT report: 0 key findings, 0 conflicts, 0 sources cited",
+            "attempts": 1,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": null,
+            "warnings": [
+                "No supported findings; report narrative generated deterministically without the LLM"
+            ]
+        }
+    ],
+    "history": [
+        {
+            "timestamp": "2026-12-19T15:10:16.322012Z",
+            "message": "Investigation created"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:16.322013Z",
+            "message": "PLANNING: decomposing the question"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:17.400149Z",
+            "message": "Plan created with 2 sub-questions"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:17.400155Z",
+            "message": "RESEARCHING: retrieving evidence"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:17.402899Z",
+            "message": "Retrieved 3 evidence passages; sub-questions without evidence: 1"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:17.402945Z",
+            "message": "ANALYZING: analyzing evidence"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:18.659989Z",
+            "message": "Evidence assessed as INSUFFICIENT (0 conflicts, 2 gaps)"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:18.660018Z",
+            "message": "REPORTING: generating report"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:18.661709Z",
+            "message": "COMPLETED: report generated with 0 cited sources"
+        }
+    ]
+}

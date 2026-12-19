@@ -1,0 +1,49 @@
+{
+  "investigationId": "inv-c9ce03900782",
+  "status": "COMPLETED",
+  "question": "How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?",
+  "evidenceAssessment": "INSUFFICIENT",
+  "durationMs": 2339,
+  "traceUrl": "/api/investigations/inv-c9ce03900782/trace",
+  "report": {
+    "question": "How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?",
+    "executiveSummary": "The available evidence is insufficient to fully answer the investigation question. The retrieved passages did not support an answer to any of the 2 investigation sub-questions. No conclusions are drawn because they would not be supported by document evidence.",
+    "investigationScope": "The investigation decomposed the question into 2 sub-question(s) and searched 2 document(s) (33 chunks) using local-bm25 retrieval; 3 evidence passage(s) from 2 document(s) were retrieved.",
+    "investigationQuestions": [
+      {
+        "subQuestionId": "SQ1",
+        "question": "How many hydrogen fuel-cell buses is Northbridge purchasing or ordering?",
+        "status": "UNANSWERED"
+      },
+      {
+        "subQuestionId": "SQ2",
+        "question": "What is the agreed price per kilogram in the hydrogen supply contract?",
+        "status": "UNANSWERED"
+      }
+    ],
+    "keyFindings": [],
+    "detailedAnalysis": "SQ1 - How many hydrogen fuel-cell buses is Northbridge purchasing or ordering?: No relevant passages were found in the documents.\nSQ2 - What is the agreed price per kilogram in the hydrogen supply contract?: The retrieved passages are irrelevant to the hydrogen supply contract pricing.",
+    "conflicts": [],
+    "evidenceGaps": [
+      {
+        "gapId": "G1",
+        "subQuestionId": "SQ1",
+        "description": "No evidence was retrieved regarding the number of hydrogen fuel-cell buses Northbridge is purchasing or ordering."
+      },
+      {
+        "gapId": "G2",
+        "subQuestionId": "SQ2",
+        "description": "The retrieved evidence discusses battery degradation, emissions, workforce risks, and programme costs, but contains no information on the price per kilogram in the hydrogen supply contract."
+      }
+    ],
+    "conclusion": "DocuMind cannot answer \"How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?\" from the uploaded documents. Upload documents that cover this topic or rephrase the question using terms that appear in the documents. Not answered by the available documents: SQ1, SQ2.",
+    "evidenceAssessment": "INSUFFICIENT",
+    "sources": [],
+    "limitations": [
+      "Evidence retrieval is keyword-based (BM25); passages that use different wording from the question may not have been retrieved.",
+      "The evidence assessment is INSUFFICIENT; conclusions are limited to what the documents support.",
+      "Findings and narrative were produced by an LLM from the retrieved passages and validated against evidence IDs; review the cited passages before relying on them for critical decisions."
+    ],
+    "markdown": "# Investigation Report\n\n**Question:** How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?  \n**Evidence assessment:** INSUFFICIENT\n\n## 1. Executive Summary\n\nThe available evidence is insufficient to fully answer the investigation question. The retrieved passages did not support an answer to any of the 2 investigation sub-questions. No conclusions are drawn because they would not be supported by document evidence.\n\n## 2. Investigation Scope\n\nThe investigation decomposed the question into 2 sub-question(s) and searched 2 document(s) (33 chunks) using local-bm25 retrieval; 3 evidence passage(s) from 2 document(s) were retrieved.\n\n## 3. Investigation Questions\n\n| ID | Sub-question | Status |\n|----|--------------|--------|\n| SQ1 | How many hydrogen fuel-cell buses is Northbridge purchasing or ordering? | UNANSWERED |\n| SQ2 | What is the agreed price per kilogram in the hydrogen supply contract? | UNANSWERED |\n\n## 4. Key Findings\n\nNo findings are supported by the available evidence.\n\n## 5. Detailed Analysis\n\nSQ1 - How many hydrogen fuel-cell buses is Northbridge purchasing or ordering?: No relevant passages were found in the documents.\nSQ2 - What is the agreed price per kilogram in the hydrogen supply contract?: The retrieved passages are irrelevant to the hydrogen supply contract pricing.\n\n## 6. Conflicting Evidence\n\nNo conflicting evidence was identified.\n\n## 7. Evidence Gaps\n\n- **G1** (SQ1, UNANSWERED): No evidence was retrieved regarding the number of hydrogen fuel-cell buses Northbridge is purchasing or ordering.\n- **G2** (SQ2, UNANSWERED): The retrieved evidence discusses battery degradation, emissions, workforce risks, and programme costs, but contains no information on the price per kilogram in the hydrogen supply contract.\n\n## 8. Conclusion\n\nDocuMind cannot answer \"How many hydrogen fuel-cell buses will Northbridge buy, and what price per kilogram was agreed in the hydrogen supply contract?\" from the uploaded documents. Upload documents that cover this topic or rephrase the question using terms that appear in the documents. Not answered by the available documents: SQ1, SQ2.\n\n**Limitations**\n\n- Evidence retrieval is keyword-based (BM25); passages that use different wording from the question may not have been retrieved.\n- The evidence assessment is INSUFFICIENT; conclusions are limited to what the documents support.\n- Findings and narrative were produced by an LLM from the retrieved passages and validated against evidence IDs; review the cited passages before relying on them for critical decisions.\n\n## 9. Sources and Citations\n\nNo sources were cited.\n"
+  }
+}

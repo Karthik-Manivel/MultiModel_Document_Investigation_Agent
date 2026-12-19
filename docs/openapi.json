@@ -1,0 +1,909 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "DocuMind API",
+        "description": "Multi-agent document investigation: upload PDF/DOCX/TXT documents, then submit an investigation question. Four agents (Planner, Researcher, Analyst, Report Generator) produce an evidence-backed report with validated citations and an execution trace.",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:18085",
+            "description": "Generated server url"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Documents",
+            "description": "Upload and manage the documents that investigations search"
+        },
+        {
+            "name": "Investigations",
+            "description": "Run multi-agent investigations and inspect their execution traces"
+        }
+    ],
+    "paths": {
+        "/api/investigations": {
+            "get": {
+                "tags": [
+                    "Investigations"
+                ],
+                "summary": "List investigations (most recent first)",
+                "operationId": "list",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InvestigationSummary"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Investigations"
+                ],
+                "summary": "Start an investigation (synchronous)",
+                "description": "Runs Planner \u2192 Researcher \u2192 Analyst \u2192 Report Generator and returns the evidence-backed report. If an agent fails, an error response with investigationId and failedAgent is returned; the trace stays available at /api/investigations/{id}/trace.",
+                "operationId": "investigate",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InvestigationRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvestigationResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/documents/upload": {
+            "post": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Upload a PDF, DOCX or TXT document",
+                "description": "The document is stored, its text extracted, chunked and indexed synchronously.",
+                "operationId": "upload",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "required": [
+                                    "file"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DocumentUploadResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/investigations/{investigationId}": {
+            "get": {
+                "tags": [
+                    "Investigations"
+                ],
+                "summary": "Get an investigation with its report",
+                "operationId": "get",
+                "parameters": [
+                    {
+                        "name": "investigationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvestigationResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/investigations/{investigationId}/trace": {
+            "get": {
+                "tags": [
+                    "Investigations"
+                ],
+                "summary": "Get the agent execution trace of an investigation",
+                "operationId": "trace",
+                "parameters": [
+                    {
+                        "name": "investigationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExecutionTraceResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/documents": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "List uploaded documents",
+                "operationId": "list_1",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DocumentMetadata"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/documents/{documentId}": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Get document metadata, ingestion status and a content preview",
+                "operationId": "get_1",
+                "parameters": [
+                    {
+                        "name": "documentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DocumentDetailsResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Delete a document and remove it from the search index",
+                "operationId": "delete",
+                "parameters": [
+                    {
+                        "name": "documentId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "InvestigationRequest": {
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "minLength": 0
+                    },
+                    "maxSubQuestions": {
+                        "type": "integer",
+                        "format": "int32",
+                        "maximum": 10,
+                        "minimum": 1
+                    },
+                    "topK": {
+                        "type": "integer",
+                        "format": "int32",
+                        "maximum": 20,
+                        "minimum": 1
+                    },
+                    "documentIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "maxItems": 100,
+                        "minItems": 0
+                    }
+                },
+                "required": [
+                    "question"
+                ]
+            },
+            "ConflictSide": {
+                "type": "object",
+                "properties": {
+                    "statement": {
+                        "type": "string"
+                    },
+                    "evidenceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "EvidenceConflict": {
+                "type": "object",
+                "properties": {
+                    "conflictId": {
+                        "type": "string"
+                    },
+                    "subQuestionId": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "sideA": {
+                        "$ref": "#/components/schemas/ConflictSide"
+                    },
+                    "sideB": {
+                        "$ref": "#/components/schemas/ConflictSide"
+                    },
+                    "uncertaintyNote": {
+                        "type": "string"
+                    }
+                }
+            },
+            "EvidenceGap": {
+                "type": "object",
+                "properties": {
+                    "gapId": {
+                        "type": "string"
+                    },
+                    "subQuestionId": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    }
+                }
+            },
+            "InvestigationReport": {
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string"
+                    },
+                    "executiveSummary": {
+                        "type": "string"
+                    },
+                    "investigationScope": {
+                        "type": "string"
+                    },
+                    "investigationQuestions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ReportQuestion"
+                        }
+                    },
+                    "keyFindings": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/KeyFinding"
+                        }
+                    },
+                    "detailedAnalysis": {
+                        "type": "string"
+                    },
+                    "conflicts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EvidenceConflict"
+                        }
+                    },
+                    "evidenceGaps": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EvidenceGap"
+                        }
+                    },
+                    "conclusion": {
+                        "type": "string"
+                    },
+                    "evidenceAssessment": {
+                        "type": "string",
+                        "enum": [
+                            "SUFFICIENT",
+                            "PARTIALLY_SUFFICIENT",
+                            "INSUFFICIENT"
+                        ]
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SourceCitation"
+                        }
+                    },
+                    "limitations": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "markdown": {
+                        "type": "string"
+                    }
+                }
+            },
+            "InvestigationResponse": {
+                "type": "object",
+                "properties": {
+                    "investigationId": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "CREATED",
+                            "PLANNING",
+                            "RESEARCHING",
+                            "ANALYZING",
+                            "REPORTING",
+                            "COMPLETED",
+                            "FAILED"
+                        ]
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "evidenceAssessment": {
+                        "type": "string",
+                        "enum": [
+                            "SUFFICIENT",
+                            "PARTIALLY_SUFFICIENT",
+                            "INSUFFICIENT"
+                        ]
+                    },
+                    "durationMs": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "traceUrl": {
+                        "type": "string"
+                    },
+                    "report": {
+                        "$ref": "#/components/schemas/InvestigationReport"
+                    }
+                }
+            },
+            "KeyFinding": {
+                "type": "object",
+                "properties": {
+                    "findingId": {
+                        "type": "string"
+                    },
+                    "subQuestionId": {
+                        "type": "string"
+                    },
+                    "statement": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "FACT",
+                            "INTERPRETATION"
+                        ]
+                    },
+                    "confidence": {
+                        "type": "string",
+                        "enum": [
+                            "HIGH",
+                            "MEDIUM",
+                            "LOW"
+                        ]
+                    },
+                    "citations": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "ReportQuestion": {
+                "type": "object",
+                "properties": {
+                    "subQuestionId": {
+                        "type": "string"
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "ANSWERED",
+                            "CONFLICTING_EVIDENCE",
+                            "UNANSWERED"
+                        ]
+                    }
+                }
+            },
+            "SourceCitation": {
+                "type": "object",
+                "properties": {
+                    "evidenceId": {
+                        "type": "string"
+                    },
+                    "documentId": {
+                        "type": "string"
+                    },
+                    "documentName": {
+                        "type": "string"
+                    },
+                    "pageNumber": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "pageLabel": {
+                        "type": "string"
+                    },
+                    "chunkId": {
+                        "type": "string"
+                    },
+                    "passage": {
+                        "type": "string"
+                    },
+                    "relevanceScore": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "verified": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "DocumentUploadResponse": {
+                "type": "object",
+                "properties": {
+                    "documentId": {
+                        "type": "string"
+                    },
+                    "filename": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "UPLOADED",
+                            "PROCESSING",
+                            "INDEXED",
+                            "FAILED"
+                        ]
+                    },
+                    "contentType": {
+                        "type": "string"
+                    },
+                    "fileSize": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "chunkCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "pageNumbersAvailable": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "InvestigationSummary": {
+                "type": "object",
+                "properties": {
+                    "investigationId": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "CREATED",
+                            "PLANNING",
+                            "RESEARCHING",
+                            "ANALYZING",
+                            "REPORTING",
+                            "COMPLETED",
+                            "FAILED"
+                        ]
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "evidenceAssessment": {
+                        "type": "string",
+                        "enum": [
+                            "SUFFICIENT",
+                            "PARTIALLY_SUFFICIENT",
+                            "INSUFFICIENT"
+                        ]
+                    },
+                    "startedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "durationMs": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            },
+            "AgentExecutionTrace": {
+                "type": "object",
+                "properties": {
+                    "agent": {
+                        "type": "string",
+                        "enum": [
+                            "INVESTIGATION_PLANNER",
+                            "EVIDENCE_RESEARCHER",
+                            "EVIDENCE_ANALYST",
+                            "REPORT_GENERATOR"
+                        ]
+                    },
+                    "agentName": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "SUCCESS",
+                            "FAILED",
+                            "SKIPPED"
+                        ]
+                    },
+                    "startedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "endedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "durationMs": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "inputSummary": {
+                        "type": "string"
+                    },
+                    "outputSummary": {
+                        "type": "string"
+                    },
+                    "attempts": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "retryCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "failedAttempts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AttemptFailure"
+                        }
+                    },
+                    "errorCode": {
+                        "type": "string",
+                        "enum": [
+                            "INVALID_REQUEST",
+                            "INVALID_DOCUMENT",
+                            "DOCUMENT_NOT_FOUND",
+                            "INVESTIGATION_NOT_FOUND",
+                            "FILE_TOO_LARGE",
+                            "UNSUPPORTED_DOCUMENT_FORMAT",
+                            "DOCUMENT_PROCESSING_FAILED",
+                            "NO_DOCUMENTS_AVAILABLE",
+                            "INVALID_LLM_OUTPUT",
+                            "AGENT_OUTPUT_INVALID",
+                            "LLM_UNAVAILABLE",
+                            "LLM_TIMEOUT",
+                            "INTERNAL_ERROR"
+                        ]
+                    },
+                    "errorMessage": {
+                        "type": "string"
+                    },
+                    "tokenUsage": {
+                        "$ref": "#/components/schemas/TokenUsage"
+                    },
+                    "warnings": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "AttemptFailure": {
+                "type": "object",
+                "properties": {
+                    "attempt": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "errorCode": {
+                        "type": "string",
+                        "enum": [
+                            "INVALID_REQUEST",
+                            "INVALID_DOCUMENT",
+                            "DOCUMENT_NOT_FOUND",
+                            "INVESTIGATION_NOT_FOUND",
+                            "FILE_TOO_LARGE",
+                            "UNSUPPORTED_DOCUMENT_FORMAT",
+                            "DOCUMENT_PROCESSING_FAILED",
+                            "NO_DOCUMENTS_AVAILABLE",
+                            "INVALID_LLM_OUTPUT",
+                            "AGENT_OUTPUT_INVALID",
+                            "LLM_UNAVAILABLE",
+                            "LLM_TIMEOUT",
+                            "INTERNAL_ERROR"
+                        ]
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "retryable": {
+                        "type": "boolean"
+                    },
+                    "durationMs": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            },
+            "ExecutionTraceResponse": {
+                "type": "object",
+                "properties": {
+                    "investigationId": {
+                        "type": "string"
+                    },
+                    "correlationId": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "CREATED",
+                            "PLANNING",
+                            "RESEARCHING",
+                            "ANALYZING",
+                            "REPORTING",
+                            "COMPLETED",
+                            "FAILED"
+                        ]
+                    },
+                    "startedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "completedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "totalDurationMs": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "failure": {
+                        "$ref": "#/components/schemas/InvestigationFailure"
+                    },
+                    "agents": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AgentExecutionTrace"
+                        }
+                    },
+                    "history": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/InvestigationEvent"
+                        }
+                    }
+                }
+            },
+            "InvestigationEvent": {
+                "type": "object",
+                "properties": {
+                    "timestamp": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "InvestigationFailure": {
+                "type": "object",
+                "properties": {
+                    "failedAgent": {
+                        "type": "string"
+                    },
+                    "errorCode": {
+                        "type": "string",
+                        "enum": [
+                            "INVALID_REQUEST",
+                            "INVALID_DOCUMENT",
+                            "DOCUMENT_NOT_FOUND",
+                            "INVESTIGATION_NOT_FOUND",
+                            "FILE_TOO_LARGE",
+                            "UNSUPPORTED_DOCUMENT_FORMAT",
+                            "DOCUMENT_PROCESSING_FAILED",
+                            "NO_DOCUMENTS_AVAILABLE",
+                            "INVALID_LLM_OUTPUT",
+                            "AGENT_OUTPUT_INVALID",
+                            "LLM_UNAVAILABLE",
+                            "LLM_TIMEOUT",
+                            "INTERNAL_ERROR"
+                        ]
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "TokenUsage": {
+                "type": "object",
+                "properties": {
+                    "promptTokens": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "completionTokens": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "totalTokens": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "DocumentMetadata": {
+                "type": "object",
+                "properties": {
+                    "documentId": {
+                        "type": "string"
+                    },
+                    "filename": {
+                        "type": "string"
+                    },
+                    "contentType": {
+                        "type": "string"
+                    },
+                    "fileSize": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "uploadedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "UPLOADED",
+                            "PROCESSING",
+                            "INDEXED",
+                            "FAILED"
+                        ]
+                    },
+                    "pageNumbersAvailable": {
+                        "type": "boolean"
+                    },
+                    "pageCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "characterCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "chunkCount": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "contentTruncated": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "DocumentDetailsResponse": {
+                "type": "object",
+                "properties": {
+                    "metadata": {
+                        "$ref": "#/components/schemas/DocumentMetadata"
+                    },
+                    "contentPreview": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

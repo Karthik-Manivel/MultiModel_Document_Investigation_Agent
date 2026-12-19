@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: DocuMind
+  config:
+    # Local secrets live in a git-ignored .env file (KEY=VALUE, no quotes).
+    # OS environment variables always take precedence over values in .env.
+    import: optional:file:.env[.properties]
+  servlet:
+    multipart:
+      # Kept in sync with documind.storage.max-file-size (larger uploads are rejected with 413).
+      max-file-size: ${documind.storage.max-file-size}
+      max-request-size: ${documind.storage.max-file-size}
+  ai:
+    # Retries are owned by DocuMind's AgentExecutor so every attempt is visible in the execution trace.
+    retry:
+      max-attempts: 1
+    model:
+      chat: ${documind.llm.provider}
+      # Only the chat model is used; retrieval is local (BM25/keyword), so no embeddings.
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+      decision: none
+    google:
+      genai:
+        api-key: ${LLM_API_KEY:}
+        chat:
+          options:
+            model: ${LLM_MODEL:gemini-helium}
+            temperature: ${LLM_TEMPERATURE:0.1}
+    openai:
+      api-key: ${LLM_API_KEY:}
+      chat:
+        options:
+          model: ${LLM_MODEL:gpt-5.4-mini}
+          temperature: ${LLM_TEMPERATURE:0.1}
+
+documind:
+  llm:
+    # LLM_PROVIDER: google-genai (Gemini) | openai | none (start without an LLM). Validated at startup.
+    provider: ${LLM_PROVIDER:google-genai}
+    timeout: ${LLM_TIMEOUT:90s}
+    max-evidence-chars-per-item: 1500
+  agent:
+    # Retry policy for transient agent failures (LLM timeouts, rate limits, malformed/invalid output).
+    max-attempts: ${AGENT_MAX_ATTEMPTS:3}
+    initial-backoff: 1s
+    backoff-multiplier: 2.0
+    max-backoff: 15s
+  retrieval:
+    chunk-size: 1000
+    chunk-overlap: 150
+    default-top-k: 5
+    # Minimum weighted query-term coverage (0..1) for a passage to count as evidence.
+    min-relevance: 0.25
+  investigation:
+    default-max-sub-questions: 5
+    history-limit: 200
+  storage:
+    directory: ${DOCUMIND_STORAGE_DIR:./data/uploads}
+    max-file-size: 20MB
+    reindex-on-startup: true
+
+server:
+  tomcat:
+    # Let Tomcat read oversized uploads far enough to return a proper 413 JSON error instead of resetting the connection.
+    max-swallow-size: -1
+
+logging:
+  pattern:
+    correlation: "[%X{correlationId:-}] [%X{investigationId:-}] "
+  include-application-name: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

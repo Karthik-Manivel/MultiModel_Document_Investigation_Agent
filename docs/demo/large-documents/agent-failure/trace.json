@@ -1,0 +1,105 @@
+{
+    "investigationId": "inv-3a06edf64369",
+    "correlationId": "demo-large-failure",
+    "status": "FAILED",
+    "startedAt": "2026-12-19T15:10:44.231155Z",
+    "completedAt": "2026-12-19T15:10:44.654277Z",
+    "totalDurationMs": 423,
+    "failure": {
+        "failedAgent": "Investigation Planner",
+        "errorCode": "LLM_UNAVAILABLE",
+        "message": "Investigation Planner failed: LLM call 'investigation-planning' failed with HTTP 404 (unknown model? check LLM_MODEL): Failed to generate content"
+    },
+    "agents": [
+        {
+            "agent": "INVESTIGATION_PLANNER",
+            "agentName": "Investigation Planner",
+            "status": "FAILED",
+            "startedAt": "2026-12-19T15:10:44.231547Z",
+            "endedAt": "2026-12-19T15:10:44.653969Z",
+            "durationMs": 422,
+            "inputSummary": "question=\"Is the Northbridge zero-emission bus programme on track to finish within budget and on schedule?\", maxSubQuestions=3",
+            "outputSummary": null,
+            "attempts": 1,
+            "retryCount": 0,
+            "failedAttempts": [
+                {
+                    "attempt": 1,
+                    "errorCode": "LLM_UNAVAILABLE",
+                    "message": "LLM call 'investigation-planning' failed with HTTP 404 (unknown model? check LLM_MODEL): Failed to generate content",
+                    "retryable": false,
+                    "durationMs": 421
+                }
+            ],
+            "errorCode": "LLM_UNAVAILABLE",
+            "errorMessage": "LLM call 'investigation-planning' failed with HTTP 404 (unknown model? check LLM_MODEL): Failed to generate content",
+            "tokenUsage": null,
+            "warnings": []
+        },
+        {
+            "agent": "EVIDENCE_RESEARCHER",
+            "agentName": "Evidence Researcher",
+            "status": "SKIPPED",
+            "startedAt": null,
+            "endedAt": null,
+            "durationMs": null,
+            "inputSummary": null,
+            "outputSummary": "Skipped because Investigation Planner failed",
+            "attempts": 0,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": null,
+            "warnings": []
+        },
+        {
+            "agent": "EVIDENCE_ANALYST",
+            "agentName": "Evidence Analyst",
+            "status": "SKIPPED",
+            "startedAt": null,
+            "endedAt": null,
+            "durationMs": null,
+            "inputSummary": null,
+            "outputSummary": "Skipped because Investigation Planner failed",
+            "attempts": 0,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": null,
+            "warnings": []
+        },
+        {
+            "agent": "REPORT_GENERATOR",
+            "agentName": "Report Generator",
+            "status": "SKIPPED",
+            "startedAt": null,
+            "endedAt": null,
+            "durationMs": null,
+            "inputSummary": null,
+            "outputSummary": "Skipped because Investigation Planner failed",
+            "attempts": 0,
+            "retryCount": 0,
+            "failedAttempts": [],
+            "errorCode": null,
+            "errorMessage": null,
+            "tokenUsage": null,
+            "warnings": []
+        }
+    ],
+    "history": [
+        {
+            "timestamp": "2026-12-19T15:10:44.231415Z",
+            "message": "Investigation created"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:44.231477Z",
+            "message": "PLANNING: decomposing the question"
+        },
+        {
+            "timestamp": "2026-12-19T15:10:44.654076Z",
+            "message": "FAILED: Investigation Planner failed: LLM call 'investigation-planning' failed with HTTP 404 (unknown model? check LLM_MODEL): Failed to generate content"
+        }
+    ]
+}

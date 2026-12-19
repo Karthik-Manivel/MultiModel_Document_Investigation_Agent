@@ -1,0 +1,21 @@
+Architecture Review Board - Meeting Notes on the Microservices Proposal
+
+Attendees: Chief Architect, Head of Platform Engineering, Finance Business Partner, Security Lead.
+
+Discussion of technical concerns
+
+The Chief Architect stressed that splitting the shared database is the hardest part of the migration. Several reports join order, inventory and customer tables directly, and these reports will break once the data is split across services. A reporting data pipeline will be needed to replace direct database joins.
+
+The Security Lead raised that the attack surface grows with every new service endpoint. Service-to-service authentication using mutual TLS and centralized secret management must be in place before the first service goes to production.
+
+The Head of Platform Engineering warned that network latency between services may degrade checkout performance if synchronous call chains become too long. The team agreed to limit synchronous call depth to three services on the checkout path.
+
+Discussion of financial concerns
+
+The Finance Business Partner reported that licensing costs for the observability platform were not included in the original estimate. Observability tooling is expected to cost an additional 60,000 USD per year.
+
+The board agreed that the budget must include a contingency reserve of 15 percent because the effort to decompose the database is difficult to estimate.
+
+Decision
+
+The board approved a pilot migration of the customer accounts domain, with a go or no-go review after the pilot.

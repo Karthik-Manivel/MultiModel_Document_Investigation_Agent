@@ -1,0 +1,15 @@
+Project Status Report - Customer Accounts Migration
+
+Prepared by: Programme Management Office
+
+Summary
+
+The customer accounts migration to the new microservices platform was completed within six months of the project start, on schedule and within the approved budget. All customer account functionality now runs on the new accounts service, and the legacy accounts module in the monolith has been decommissioned.
+
+Delivery
+
+The team delivered the accounts service, the identity integration and the data migration tooling in three releases. The cutover weekend completed without customer-facing incidents.
+
+Budget
+
+Total spending for the customer accounts migration was 1.2 million USD, which is within the approved budget.

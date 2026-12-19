@@ -1,0 +1,34 @@
+FICTIONAL PROJECT CLOSEOUT REPORT
+Greenfield Public Library Energy Retrofit
+
+Prepared by: Greenfield City Facilities Office
+Date: 18 November 2025
+Document status: Final
+
+PROJECT OVERVIEW
+
+The Greenfield Public Library completed an energy retrofit to reduce electricity use and improve heating and cooling reliability. Work included replacing the gas boiler with electric heat pumps, installing LED lighting, adding roof insulation, and upgrading the building controls. The library remained open during most of the work.
+
+SCHEDULE
+
+The approved project schedule ran from 6 January 2025 through 30 June 2025. Construction began on 6 January and practical completion was recorded on 18 July 2025, 18 calendar days later than planned. The delay resulted from late delivery of the heat-pump control panels. The library reopened all public areas on 21 July 2025.
+
+BUDGET
+
+The City approved a total project budget of 480,000 USD, including a 30,000 USD contingency. Final recorded project spending was 472,600 USD. This amount includes equipment, construction, commissioning, and the temporary reading room used during construction. The project finished 7,400 USD under the approved total budget. The contingency balance was not spent.
+
+ENERGY PERFORMANCE
+
+The facilities team compared electricity and gas use for the 12 months before construction with the first 12 months after commissioning. The pre-project site used 210,000 kilowatt-hours of electricity and 92,000 therms of natural gas. In the first post-project year, electricity use was 286,000 kilowatt-hours and natural gas use was zero. The report estimates a 31 percent reduction in weather-normalized site energy use compared with the pre-project year.
+
+The 31 percent figure is an estimate based on utility bills and weather normalization. The report does not include an independent measurement-and-verification review. The facilities team plans to publish a second-year comparison after another full year of operation.
+
+REMAINING ISSUES
+
+During commissioning, staff found that two meeting-room thermostats were not communicating reliably with the building controls. The controls contractor corrected the issue on 4 August 2025. No further control-system outages were recorded through the date of this report.
+
+The project closeout report does not estimate long-term maintenance costs or calculate the financial payback period. It also does not compare the retrofit's emissions with a separately verified baseline.
+
+SUMMARY
+
+The retrofit finished later than its approved schedule but below its approved total budget. Reported first-year energy use was lower on a weather-normalized basis, although the savings estimate has not been independently verified.

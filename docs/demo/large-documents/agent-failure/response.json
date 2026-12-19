@@ -1,0 +1,14 @@
+{
+    "timestamp": "2026-12-19T15:10:44.656280Z",
+    "status": 503,
+    "error": "Service Unavailable",
+    "code": "LLM_UNAVAILABLE",
+    "message": "Investigation inv-3a06edf64369 failed: Investigation Planner failed: LLM call 'investigation-planning' failed with HTTP 404 (unknown model? check LLM_MODEL): Failed to generate content",
+    "path": "/api/investigations",
+    "correlationId": "demo-large-failure",
+    "investigationId": "inv-3a06edf64369",
+    "failedAgent": "Investigation Planner",
+    "details": [
+        "Execution trace: /api/investigations/inv-3a06edf64369/trace"
+    ]
+}

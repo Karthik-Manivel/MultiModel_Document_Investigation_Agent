@@ -1,0 +1,129 @@
+{
+  "investigationId": "inv-bd3a5f79c55b",
+  "correlationId": "demo-large-documents",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-19T15:09:04.268030Z",
+  "completedAt": "2026-12-19T15:09:11.482854Z",
+  "totalDurationMs": 7214,
+  "failure": null,
+  "agents": [
+    {
+      "agent": "INVESTIGATION_PLANNER",
+      "agentName": "Investigation Planner",
+      "status": "SUCCESS",
+      "startedAt": "2026-12-19T15:09:04.268199Z",
+      "endedAt": "2026-12-19T15:09:05.832278Z",
+      "durationMs": 1563,
+      "inputSummary": "question=\"Is the Northbridge zero-emission bus programme on track to finish within budget and on schedule, how reliable is the new battery-electric fleet, and what are the main remaining risks?\", maxSubQuestions=5",
+      "outputSummary": "3 sub-questions: SQ1 Is the Northbridge zero-emission bus programme currently on schedule and with... | SQ2 What performance and reliability data are available for the new battery-elect... | SQ3 What are the primary remaining risks and challenges facing the Northbridge ze...",
+      "attempts": 1,
+      "retryCount": 0,
+      "failedAttempts": [],
+      "errorCode": null,
+      "errorMessage": null,
+      "tokenUsage": {
+        "promptTokens": 368,
+        "completionTokens": 393,
+        "totalTokens": 761
+      },
+      "warnings": []
+    },
+    {
+      "agent": "EVIDENCE_RESEARCHER",
+      "agentName": "Evidence Researcher",
+      "status": "SUCCESS",
+      "startedAt": "2026-12-19T15:09:05.832294Z",
+      "endedAt": "2026-12-19T15:09:05.836862Z",
+      "durationMs": 4,
+      "inputSummary": "3 sub-questions, topK=8, documents=[doc-dd1d29aaf520, doc-7fec677a02f4]",
+      "outputSummary": "12 evidence items from 2 documents (33 chunks searched); 3 of 3 sub-questions have evidence",
+      "attempts": 1,
+      "retryCount": 0,
+      "failedAttempts": [],
+      "errorCode": null,
+      "errorMessage": null,
+      "tokenUsage": null,
+      "warnings": []
+    },
+    {
+      "agent": "EVIDENCE_ANALYST",
+      "agentName": "Evidence Analyst",
+      "status": "SUCCESS",
+      "startedAt": "2026-12-19T15:09:05.836948Z",
+      "endedAt": "2026-12-19T15:09:08.755875Z",
+      "durationMs": 2918,
+      "inputSummary": "3 sub-questions, 12 evidence items",
+      "outputSummary": "SUFFICIENT: 6 findings, 2 conflicts, 0 gaps, 0 unanswered",
+      "attempts": 1,
+      "retryCount": 0,
+      "failedAttempts": [],
+      "errorCode": null,
+      "errorMessage": null,
+      "tokenUsage": {
+        "promptTokens": 3836,
+        "completionTokens": 1037,
+        "totalTokens": 4873
+      },
+      "warnings": []
+    },
+    {
+      "agent": "REPORT_GENERATOR",
+      "agentName": "Report Generator",
+      "status": "SUCCESS",
+      "startedAt": "2026-12-19T15:09:08.755959Z",
+      "endedAt": "2026-12-19T15:09:11.482836Z",
+      "durationMs": 2726,
+      "inputSummary": "SUFFICIENT analysis: 6 findings, 2 conflicts, 0 gaps, 12 evidence items",
+      "outputSummary": "SUFFICIENT report: 6 key findings, 2 conflicts, 10 sources cited",
+      "attempts": 1,
+      "retryCount": 0,
+      "failedAttempts": [],
+      "errorCode": null,
+      "errorMessage": null,
+      "tokenUsage": {
+        "promptTokens": 4153,
+        "completionTokens": 787,
+        "totalTokens": 4940
+      },
+      "warnings": []
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-19T15:09:04.268188Z",
+      "message": "Investigation created"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:04.268189Z",
+      "message": "PLANNING: decomposing the question"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:05.832283Z",
+      "message": "Plan created with 3 sub-questions"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:05.832287Z",
+      "message": "RESEARCHING: retrieving evidence"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:05.836878Z",
+      "message": "Retrieved 12 evidence passages; sub-questions without evidence: 0"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:05.836939Z",
+      "message": "ANALYZING: analyzing evidence"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:08.755886Z",
+      "message": "Evidence assessed as SUFFICIENT (2 conflicts, 0 gaps)"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:08.755946Z",
+      "message": "REPORTING: generating report"
+    },
+    {
+      "timestamp": "2026-12-19T15:09:11.482840Z",
+      "message": "COMPLETED: report generated with 10 cited sources"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Microservices Migration Assessment - Retail Platform
+
+1. Background
+
+The retail platform is a ten-year-old Java monolith that handles ordering, inventory, payments and customer accounts in a single deployable unit. Release cycles take six weeks because every change requires a full regression test of the whole application. The architecture board approved an assessment of migrating the platform to microservices.
+
+2. Technical Risks
+
+Data consistency is the most significant technical risk. The monolith relies on a single relational database with ACID transactions across orders, inventory and payments. After decomposition, each service will own its data, so cross-service operations such as placing an order and reserving stock will require eventual consistency patterns such as sagas and an outbox. Incorrect saga compensation logic could lead to oversold inventory or orders without payment.
+
+Distributed system complexity is the second major technical risk. Calls that were in-process method calls become network calls subject to latency, partial failures and timeouts. The team will need circuit breakers, retries with backoff, and distributed tracing to diagnose failures that span several services.
+
+Operational maturity is a further risk. The current team has no experience operating Kubernetes, service meshes or centralized logging. Without automated deployment pipelines and observability, the number of deployable units would grow from one to an estimated eighteen services, increasing the operational burden significantly.
+
+3. Financial Risks
+
+Infrastructure costs are expected to rise during the transition. The assessment estimates that running the monolith and the new services in parallel for the strangler-fig migration will increase cloud infrastructure spending by approximately 35 percent for the duration of the migration.
+
+Staffing and training represent the second financial risk. The organisation must train twelve engineers in container orchestration and distributed system design, with an estimated training budget of 180,000 USD, and hire two site reliability engineers.
+
+The assessment notes that the expected savings from faster release cycles are uncertain and will not offset the migration costs in the first two years.
+
+4. Recommendation
+
+The assessment recommends an incremental strangler-fig migration starting with the customer accounts domain, which has the fewest data dependencies, while investing first in CI/CD pipelines and observability.

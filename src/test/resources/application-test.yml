@@ -1,0 +1,14 @@
+# Test profile: never call a real LLM, never touch ./data/uploads and retry without waiting.
+# LLM_PROVIDER / LLM_API_KEY are also set as @SpringBootTest properties so they override a developer's .env file.
+LLM_PROVIDER: none
+LLM_API_KEY: ""
+AGENT_MAX_ATTEMPTS: 3
+
+documind:
+  storage:
+    directory: target/documind-test-storage/${random.uuid}
+    reindex-on-startup: false
+  agent:
+    max-attempts: 3
+    initial-backoff: 0ms
+    max-backoff: 0ms
