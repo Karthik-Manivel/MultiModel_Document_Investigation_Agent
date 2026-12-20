@@ -523,4 +523,3 @@ The detailed guide, checklist and phased roadmap are in [docs/productionization.
 - No credentials are in the repository: keys come only from environment variables or the git-ignored `.env`.
 - API keys and bearer tokens are redacted from errors, traces and logs.
 - Document text is treated as untrusted prompt data.
-- **Before sharing or zipping this folder, delete `.env`, `data/` and `target/`.** The project is not a git repository, so `.gitignore` does not protect files that are copied or archived.
