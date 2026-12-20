@@ -37,7 +37,6 @@ DocuMind is currently a **proof of concept**. It is functionally complete and ru
 - **Secrets.**
   - Move `LLM_API_KEY` to a secret manager (GCP Secret Manager, Vault, AWS Secrets Manager) and inject it at runtime. Rotate it regularly.
   - `SecretRedactor` already removes keys from errors, traces and logs. Keep the redaction tests.
-  - **Before sharing or zipping the project folder, delete `.env`, `data/` and `target/`.** The folder is not a git repository, so `.gitignore` does not protect it.
 
 ## 2. Data governance and compliance
 
